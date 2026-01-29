@@ -1,0 +1,32 @@
+<header class="panel hero">
+			<h1>Aferil</h1>
+			<p class="tagline">I make stuff sometimes</p>
+			<div class="links">
+				<a href="https://github.com/AferilVT" target="_blank" rel="noopener">GitHub</a>
+			</div>
+		</header>
+
+		<section class="panel about">
+			<h2>About</h2>
+			<p>Hey, I'm Aferil. i build random things when im bored. Mostly web stuff, sometimes I like to experiment with things. I like keeping code simple and not overengineering everything into oblivion.</p>
+			<p>Currently messing around with Android developement.</p>
+		</section>
+
+		<section class="panel featured">
+			<h2>Featured</h2>
+			<div class="featured-project">
+				<h3>Neuro Karaoke Wrapper</h3>
+				<p>A desktop wrapper for neurokaraoke.com </p>
+				<div class="stats" id="download-stats">
+					<span class="stat-loading">loading stats...</span>
+				</div>
+				<a href="https://github.com/AferilVT/neuro-karaoke-wrapper" target="_blank" rel="noopener" class="btn">View Project</a>
+			</div>
+		</section>
+
+		<section class="panel projects">
+			<h2>Projects</h2>
+			<div class="project-grid" id="projects">
+				<div class="loading">fetching from github...</div>
+			</div>
+		</section>

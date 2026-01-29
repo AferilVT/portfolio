@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>AferilVT</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="bg" id="bg"></div>
+	<div class="container">
+		<main class="main-content">
+			<header class="panel hero">
+				<h1>Aferil</h1>
+				<p class="tagline">I make stuff sometimes</p>
+				<div class="links">
+					<a href="https://github.com/AferilVT" target="_blank" rel="noopener">GitHub</a>
+					<a href="https://x.com/aferil_" target="_blank" rel="noopener">Twitter</a>
+					<a href="https://twitch.tv/aferil_" target="_blank" rel="noopener">Twitch</a>
+				</div>
+			</header>
+
+			<section class="panel music-widget">
+				<div class="music-info">
+					<div class="album-art" id="track-art"></div>
+					<div class="track-details">
+						<span class="now-playing-label">CURRENTLY LISTENING TO</span>
+						<h3 id="track-title">Loading...</h3>
+						<p id="track-artist">Connecting...</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="panel about">
+				<h2>About</h2>
+				<p>Hey, I'm Aferil. I build random things when I'm bored. Mostly web stuff, sometimes I like to experiment. Currently messing around with Android development.</p>
+			</section>
+
+			<section class="panel tech-bento">
+				<h2>Tech Stack</h2>
+				<div class="tech-grid">
+					<div class="tech-item js"><span>JS</span></div>
+					<div class="tech-item html"><span>HTML</span></div>
+					<div class="tech-item css"><span>CSS</span></div>
+					<div class="tech-item android"><span>Android</span></div>
+					<div class="tech-item kotlin"><span>Kotlin</span></div>
+					<div class="tech-item node"><span>Node</span></div>
+				</div>
+			</section>
+
+			<footer class="portfolio-footer">
+                <p>&copy; 2024 Aferil • built with vanilla js & neon dreams</p>
+            </footer>
+		</main>
+
+		<aside class="side-panel">
+			<h2>Projects</h2>
+			<div id="projects" class="project-list">
+				<div class="loading">fetching from github...</div>
+			</div>
+			<section class="panel system-stats">
+    			<div class="stat-row">
+        			<span class="stat-label">LOCAL TIME</span>
+        			<span id="clock" class="stat-value">00:00:00</span>
+    			</div>
+    			<div class="stat-row">
+        			<span class="stat-label">TOTAL DOWNLOADS</span>
+        			<span id="total-downloads" class="stat-value">...</span>
+    			</div>
+    			<div class="status-indicator">
+        			<span class="blink-dot"></span>
+        			<span class="status-text">SYSTEM ACTIVE</span>
+    			</div>
+			</section>
+		</aside>		
+	</div>
+	<script src="app.js"></script>
+</body>
+</html>
