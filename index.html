@@ -4,76 +4,247 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>AferilVT</title>
+	<meta name="description" content="Aferil — developer, streamer, professional tinkerer. I make stuff sometimes.">
+	<meta name="theme-color" content="#09060d">
+	<meta property="og:title" content="AferilVT">
+	<meta property="og:description" content="I make stuff sometimes. Now broadcasting.">
+	<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+	<link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png">
+	<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="style.css">
 </head>
 <body>
-	<div class="bg" id="bg"></div>
-	<div class="container">
-		<main class="main-content">
-			<header class="panel hero">
-				<h1>Aferil</h1>
-				<p class="tagline">I make stuff sometimes</p>
-				<div class="links">
-					<a href="https://github.com/AferilVT" target="_blank" rel="noopener">GitHub</a>
-					<a href="https://x.com/aferil_" target="_blank" rel="noopener">Twitter</a>
-					<a href="https://twitch.tv/aferil_" target="_blank" rel="noopener">Twitch</a>
-				</div>
-			</header>
+	<a class="skip" href="#main">Skip to content</a>
+	<div class="grain" aria-hidden="true"></div>
 
-			<section class="panel music-widget">
-				<div class="music-info">
-					<div class="album-art" id="track-art"></div>
-					<div class="track-details">
-						<span class="now-playing-label">CURRENTLY LISTENING TO</span>
-						<h3 id="track-title">Loading...</h3>
-						<p id="track-artist">Connecting...</p>
+	<!-- ═════════════ CHANNEL / HERO ═════════════ -->
+	<header class="tv" id="tv">
+		<div class="tv__screen" aria-hidden="true">
+			<img class="tv__img" id="tv-a" alt="">
+			<img class="tv__img" id="tv-b" alt="">
+			<canvas class="tv__static" id="static"></canvas>
+			<div class="tv__scan"></div>
+			<div class="tv__shade"></div>
+		</div>
+
+		<div class="hud hud--top">
+			<a class="pill pill--live" id="live" data-state="checking" href="https://twitch.tv/aferil_" target="_blank" rel="noopener" title="twitch.tv/aferil_">
+				<span class="rec"></span> <span id="live-text">TWITCH</span><span class="live__up" id="live-up"></span>
+			</a>
+			<span class="hud__brand">AFERIL<b>VT</b></span>
+			<div class="hud__right">
+				<button class="pill pill--lofi" id="lofi" type="button" aria-pressed="false" title="Background music (generative lofi)">
+					<span class="eq-mini" aria-hidden="true"><i></i><i></i><i></i></span> <span id="lofi-text">LOFI</span>
+				</button>
+				<span class="pill pill--clock"><span class="hud__dim">LOCAL</span> <time id="clock">00:00:00</time></span>
+			</div>
+		</div>
+
+		<div class="hud hud--np">
+			<div class="np" id="np">
+				<div class="np__deck" aria-hidden="true">
+					<div class="np__disc"><div class="np__art" id="track-art"></div></div>
+					<div class="np__arm"></div>
+				</div>
+				<div class="np__text">
+					<span class="np__label"><span class="eq-mini" aria-hidden="true"><i></i><i></i><i></i></span> <span id="np-status">Radio</span></span>
+					<b id="track-title">Lofi radio</b>
+					<a id="track-artist" class="np__artist" target="_blank" rel="noopener">tuning in…</a>
+					<div class="np__ctrl">
+						<button class="np__btn" id="np-play" type="button" aria-label="Play music">
+							<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+							<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+						</button>
+						<button class="np__btn" id="np-next" type="button" aria-label="Next track">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l9 7-9 7zM16 5h3v14h-3z"/></svg>
+						</button>
+						<a class="np__lic" id="np-license" target="_blank" rel="noopener" hidden>CC license</a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="hud hud--ch" aria-live="polite">
+			<span class="ch-osd">CH <b id="ch-num">01</b></span>
+			<span class="ch-name" id="ch-name">TUNING…</span>
+		</div>
+
+		<div class="hero">
+			<p class="hero__kicker">// it specialist · developer · streamer · tinkerer</p>
+			<h1 class="hero__title glitch" data-text="AFERIL">AFERIL</h1>
+			<p class="hero__tag">I make stuff <em>sometimes.</em></p>
+			<nav class="hero__links" aria-label="Socials">
+				<a href="https://github.com/AferilVT" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+				<a href="https://x.com/aferil_" target="_blank" rel="noopener">Twitter <span>↗</span></a>
+				<a href="https://twitch.tv/aferil_" target="_blank" rel="noopener">Twitch <span>↗</span></a>
+				<a href="https://www.linkedin.com/in/mauri-maipuu-738680302/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+			</nav>
+		</div>
+		<p class="hero__jp" aria-hidden="true">アフェリル</p>
+
+		<div class="remote">
+			<button class="remote__btn" id="ch-prev" aria-label="Previous channel">◀</button>
+			<div class="guide" id="guide" role="group" aria-label="Channels"></div>
+			<button class="remote__btn" id="ch-next" aria-label="Next channel">▶</button>
+			<div class="remote__meta">
+				<span class="hud__dim">use ← → or 1–6</span>
+				<a id="ch-credit" class="credit" href="#" target="_blank" rel="noopener">art · pixiv</a>
+			</div>
+		</div>
+	</header>
+
+	<div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+	<main id="main" class="page">
+		<nav class="menu" aria-label="Sections">
+			<span class="menu__tag">MENU</span>
+			<a href="#about">Info</a>
+			<a href="#record">Record</a>
+			<a href="#works">Listings</a>
+			<a href="#stack">Setup</a>
+			<span class="menu__ch">CH <span class="js-chnum">01</span> · <span class="js-chname">—</span></span>
+		</nav>
+
+		<div class="cols">
+			<div class="col">
+			<!-- ═════════════ INFO ═════════════ -->
+			<section class="osd reveal" id="about" aria-labelledby="about-h">
+				<header class="osd__head">
+					<span class="osd__tag">INFO</span>
+					<h2 id="about-h">About this channel</h2>
+				</header>
+				<div class="info">
+					<div class="info__main">
+						<p class="info__name">Aferil</p>
+							<p class="info__real">Mauri Maipuu</p>
+						<ul class="tags"><li>IT specialist</li><li>Developer</li><li>Streamer</li><li>Cybersecurity</li><li>Rated: chill</li></ul>
+						<p class="info__text">Hey, I'm Aferil. Junior IT specialist by trade, into cybersecurity, automation and streaming tech. I also build random things when I'm bored — mostly web stuff, sometimes experiments that go nowhere (on purpose). Right now I'm messing around with <span class="accent">Android & rust development</span>.</p>
+					</div>
+					<div class="info__side">
+						<dl class="kv">
+							<div><dt>Status</dt><dd><span class="dot"></span> Active</dd></div>
+							<div><dt>Side quest</dt><dd>Android / Kotlin</dd></div>
+							<div><dt>Philosophy</dt><dd>Don't overengineer it</dd></div>
+						</dl>
 					</div>
 				</div>
 			</section>
 
-			<section class="panel about">
-				<h2>About</h2>
-				<p>Hey, I'm Aferil. I build random things when I'm bored. Mostly web stuff, sometimes I like to experiment. Currently messing around with Android development.</p>
-			</section>
+			<!-- ═════════════ RECORD (from LinkedIn) ═════════════ -->
+			<section class="osd reveal" id="record" aria-labelledby="record-h">
+				<header class="osd__head">
+					<span class="osd__tag">RECORD</span>
+					<h2 id="record-h">Credits &amp; awards</h2>
+					<span class="osd__meta">Estonia</span>
+				</header>
 
-			<section class="panel tech-bento">
-				<h2>Tech Stack</h2>
-				<div class="tech-grid">
-					<div class="tech-item js"><span>JS</span></div>
-					<div class="tech-item html"><span>HTML</span></div>
-					<div class="tech-item css"><span>CSS</span></div>
-					<div class="tech-item android"><span>Android</span></div>
-					<div class="tech-item kotlin"><span>Kotlin</span></div>
-					<div class="tech-item node"><span>Node</span></div>
+				<div class="awards">
+					<article class="award award--bronze">
+						<span class="award__place">3<sup>rd</sup></span>
+						<div class="award__body">
+							<b>Noormeister 2026</b>
+							<span>Cyber Security · national skills competition</span>
+						</div>
+						<span class="award__year">2026</span>
+					</article>
+					<article class="award">
+						<span class="award__place">4<sup>th</sup></span>
+						<div class="award__body">
+							<b>Noormeister 2025</b>
+							<span>Cyber Security · nationally televised, 7 teams, competed as a two-person team</span>
+						</div>
+						<span class="award__year">May 2025</span>
+					</article>
 				</div>
+
+				<ol class="tl">
+					<li>
+						<span class="tl__when">Sep 2024 – Feb 2025</span>
+						<div class="tl__what">
+							<b>Junior IT Assistant</b> <span class="tl__org">Viljandi Kutseõppekeskus</span>
+							<ul>
+								<li>Assisted IT staff with hardware and software troubleshooting.</li>
+								<li>Hands-on with shell scripting and network cable replacements.</li>
+							</ul>
+						</div>
+						<span class="tl__kind">Internship</span>
+					</li>
+					<li>
+						<span class="tl__when">Apr – Jun 2024</span>
+						<div class="tl__what">
+							<b>Software Developer Intern</b> <span class="tl__org">Maa-amet · Tallinn</span>
+							<ul>
+								<li>Built a Python + GIS application that identifies solar panel installations.</li>
+								<li>Filtered out panels on residential roofs to improve data accuracy for solar energy assessments.</li>
+							</ul>
+						</div>
+						<span class="tl__kind">Internship</span>
+					</li>
+					<li>
+						<span class="tl__when">Sep 2022 – Jun 2025</span>
+						<div class="tl__what">
+							<b>Junior specialist in IT systems</b> <span class="tl__org">Viljandi Kutseõppekeskus</span>
+							<ul><li>GNU/Linux, Debian, operating systems &amp; more.</li></ul>
+						</div>
+						<span class="tl__kind">Education</span>
+					</li>
+				</ol>
+				<a class="osd__foot" href="https://www.linkedin.com/in/mauri-maipuu-738680302/" target="_blank" rel="noopener">Full record on LinkedIn ↗</a>
 			</section>
-
-			<footer class="portfolio-footer">
-                <p>&copy; 2024 Aferil • built with vanilla js & neon dreams</p>
-            </footer>
-		</main>
-
-		<aside class="side-panel">
-			<h2>Projects</h2>
-			<div id="projects" class="project-list">
-				<div class="loading">fetching from github...</div>
 			</div>
-			<section class="panel system-stats">
-    			<div class="stat-row">
-        			<span class="stat-label">LOCAL TIME</span>
-        			<span id="clock" class="stat-value">00:00:00</span>
-    			</div>
-    			<div class="stat-row">
-        			<span class="stat-label">TOTAL DOWNLOADS</span>
-        			<span id="total-downloads" class="stat-value">...</span>
-    			</div>
-    			<div class="status-indicator">
-        			<span class="blink-dot"></span>
-        			<span class="status-text">SYSTEM ACTIVE</span>
-    			</div>
+			<div class="col">
+			<!-- ═════════════ LISTINGS ═════════════ -->
+			<section class="osd reveal" id="works" aria-labelledby="works-h">
+				<header class="osd__head">
+					<span class="osd__tag">GUIDE</span>
+					<h2 id="works-h">Program listings</h2>
+					<span class="osd__meta" id="guide-date"></span>
+				</header>
+				<ol class="epg" id="projects">
+					<li class="epg__loading">fetching from github…</li>
+				</ol>
+				<a class="osd__foot" href="https://github.com/AferilVT?tab=repositories" target="_blank" rel="noopener">Full schedule on GitHub ↗</a>
 			</section>
-		</aside>		
-	</div>
+
+			<!-- ═════════════ SETUP ═════════════ -->
+			<section class="osd reveal" id="stack" aria-labelledby="stack-h">
+				<header class="osd__head">
+					<span class="osd__tag">SETUP</span>
+					<h2 id="stack-h">Tech stack</h2>
+				</header>
+				<ul class="opts">
+					<li style="--c:#f7df1e"><span class="opts__k">JavaScript</span><span class="opts__v">daily driver</span></li>
+					<li style="--c:#ff6b3d"><span class="opts__k">HTML</span><span class="opts__v">the bones</span></li>
+					<li style="--c:#4ff0ff"><span class="opts__k">CSS</span><span class="opts__v">the drip</span></li>
+					<li style="--c:#8bd36b"><span class="opts__k">Node</span><span class="opts__v">backend glue</span></li>
+					<li style="--c:#b48cff"><span class="opts__k">Kotlin</span><span class="opts__v">new obsession</span></li>
+					<li style="--c:#3ddc84"><span class="opts__k">Android</span><span class="opts__v">current side quest</span></li>
+					<li style="--c:#ffd43b"><span class="opts__k">Python</span><span class="opts__v">scripts &amp; GIS</span></li>
+					<li style="--c:#e8e8e8"><span class="opts__k">Linux / Shell</span><span class="opts__v">home turf</span></li>
+				</ul>
+			</section>
+			</div>
+		</div>
+	</main>
+
+	<footer class="end">
+		<p class="end__line">— end of programming —</p>
+		<nav class="end__links" aria-label="Socials">
+			<a href="https://github.com/AferilVT" target="_blank" rel="noopener">GitHub</a>
+			<a href="https://x.com/aferil_" target="_blank" rel="noopener">Twitter</a>
+			<a href="https://twitch.tv/aferil_" target="_blank" rel="noopener">Twitch</a>
+			<a href="https://www.linkedin.com/in/mauri-maipuu-738680302/" target="_blank" rel="noopener">LinkedIn</a>
+		</nav>
+		<p class="end__fine">&copy; <span id="year">2026</span> Aferil · built with vanilla js &amp; neon dreams</p>
+		<p class="end__fine credits" id="credits">Channel art from pixiv:</p>
+	</footer>
+
+	<div class="yamero-flash" aria-hidden="true"><span>インターネット</span><b>YAMERO</b></div>
+
+	<script src="radio.js"></script>
 	<script src="app.js"></script>
 </body>
 </html>
